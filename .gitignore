@@ -1,0 +1,40 @@
+# 数据库文件
+*.db
+*.sqlite3
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# 静态资源库 (建议通过 CDN 加载，或者只保留压缩后的生产文件)
+# app/static/vendor/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 环境变量
+.env
+
+# 日志文件
+*.log
+logs/
+
+# 临时测试文件
+*_test.py
+test_*.py
+check_*.py
+debug_*.py
+# 忽略根目录下的 HTML 测试报告，但保留模板目录
+/*.html
+
+# IDE 设置
+.vscode/
+.idea/

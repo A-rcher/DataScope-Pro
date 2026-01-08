@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}登录 - AI瞭望舆情数据采集与分析系统{% endblock %}
+
+{% block head %}
+<style>
+    .particle {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center overflow-hidden relative bg-dark">
+    <!-- 背景光效 -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] rounded-full bg-primary/20 blur-[120px] animate-pulse"></div>
+        <div class="absolute top-[40%] -right-[10%] w-[60%] h-[60%] rounded-full bg-accent/20 blur-[100px] animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- 背景网格 -->
+    <div class="fixed inset-0 bg-grid opacity-30 z-0"></div>
+
+    <!-- 粒子效果背景 -->
+    <div class="fixed inset-0 z-0" id="particles"></div>
+
+    <div class="relative z-10 w-full flex items-center justify-center min-h-screen px-4 py-8">
+        <div
+            class="glass rounded-3xl p-8 md:p-12 shadow-card max-w-md w-full mx-auto border border-white/10 relative overflow-hidden group">
+            
+            <!-- 顶部装饰线 -->
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-accent to-secondary opacity-80"></div>
+
+            <div class="md:hidden mb-8 flex items-center justify-center">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mr-3 shadow-lg shadow-primary/30">
+                    <i class="fas fa-chart-line text-white text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white tracking-wide">政企瞭望 · 舆情洞察</h2>
+            </div>
+
+            <div class="text-center md:text-left mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-3 tracking-tight">系统登录</h2>
+                <p class="text-gray-400 text-sm md:text-base font-light">全网数据监测 · 智能数据分析 · 实时预警决策</p>
+            </div>
+
+            <!-- 登录表单 -->
+            <form action="{{ url_for('main.login') }}" method="POST" class="space-y-6" id="loginForm">
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-gray-300 ml-1" for="username">用户名</label>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-primary">
+                            <i class="fas fa-user text-gray-500 group-focus-within:text-primary transition-colors"></i>
+                        </div>
+                        <input
+                            class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-dark-light/50 border border-white/10 text-white placeholder-gray-500 input-focus transition-all duration-300 hover:bg-dark-light/80"
+                            id="username" name="username" placeholder="请输入用户名" required type="text" value="admin">
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between ml-1">
+                        <label class="block text-sm font-medium text-gray-300" for="password">密码</label>
+                        <a class="text-xs text-primary-light hover:text-primary transition-colors"
+                            href="javascript:void(0);">忘记密码?</a>
+                    </div>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-lock text-gray-500 group-focus-within:text-primary transition-colors"></i>
+                        </div>
+                        <input
+                            class="w-full pl-11 pr-11 py-3.5 rounded-xl bg-dark-light/50 border border-white/10 text-white placeholder-gray-500 input-focus transition-all duration-300 hover:bg-dark-light/80"
+                            id="password" name="password" placeholder="请输入密码" required type="password" value="admin">
+                        <button
+                            class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-500 hover:text-white transition-colors cursor-pointer"
+                            id="togglePassword" type="button">
+                            <i class="fas fa-eye-slash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center ml-1">
+                    <label class="flex items-center cursor-pointer group">
+                        <input class="w-4 h-4 rounded border-gray-600 bg-dark-light text-primary focus:ring-primary focus:ring-offset-dark transition-all"
+                            id="remember" name="remember" type="checkbox">
+                        <span class="ml-2 block text-sm text-gray-400 group-hover:text-gray-300 transition-colors">记住我</span>
+                    </label>
+                </div>
+
+                <button
+                    class="w-full bg-gradient-to-r from-primary to-primary-dark hover:from-primary-light hover:to-primary text-white font-semibold py-3.5 px-4 rounded-xl btn-hover flex items-center justify-center shadow-lg shadow-primary/25 group overflow-hidden relative"
+                    type="submit">
+                    <span class="relative z-10 flex items-center">
+                        登录系统 <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </span>
+                    <div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                </button>
+            </form>
+
+            <div class="mt-12 text-center text-gray-500 text-xs border-t border-white/5 pt-6">
+                <p>© 2026 AI瞭望舆情数据采集与分析系统</p>
+                <p class="mt-2 flex items-center justify-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></span>
+                    系统运行正常 | v1.0.0
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // 密码显示/隐藏切换
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    togglePassword.addEventListener('click', function () {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        this.querySelector('i').classList.toggle('fa-eye');
+        this.querySelector('i').classList.toggle('fa-eye-slash');
+    });
+
+    // 粒子背景效果
+    function createParticles() {
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = window.innerWidth < 768 ? 20 : 40;
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 4 + 1;
+            const posX = Math.random() * 100;
+            const posY = Math.random() * 100;
+            const delay = Math.random() * 5;
+            const duration = Math.random() * 10 + 10;
+            const opacity = Math.random() * 0.5 + 0.1;
+
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.backgroundColor = `rgba(22, 93, 255, ${opacity})`;
+            particle.style.left = `${posX}%`;
+            particle.style.top = `${posY}%`;
+            particle.style.boxShadow = `0 0 ${size * 3}px rgba(22, 93, 255, 0.5)`;
+            particle.style.animation = `floatParticle ${duration}s ease-in-out ${delay}s infinite`;
+            particlesContainer.appendChild(particle);
+        }
+    }
+
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes floatParticle {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-15px) translateX(10px); }
+            50% { transform: translateY(0) translateX(15px); }
+            75% { transform: translateY(15px) translateX(0); }
+        }
+    `;
+    document.head.appendChild(style);
+    window.addEventListener('load', createParticles);
+</script>
+{% endblock %}
