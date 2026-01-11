@@ -1,6 +1,7 @@
 # 数据库文件
 *.db
 *.sqlite3
+instance/
 
 # Python 缓存
 __pycache__/
@@ -22,6 +23,7 @@ Thumbs.db
 
 # 环境变量
 .env
+.env.local
 
 # 日志文件
 *.log

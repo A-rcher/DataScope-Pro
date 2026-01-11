@@ -3,13 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>{% block title %}AI瞭望舆情数据采集与分析系统{% endblock %}</title>
+    <title>{% block title %}DataScope Pro - 全域洞察智能平台{% endblock %}</title>
     
     <!-- Theme Configuration and Core Styles -->
-    <script src="{{ url_for('static', filename='vendor/jquery.min.js') }}"></script>
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="{{ url_for('static', filename='vendor/echarts/package/dist/echarts.min.js') }}"></script>
 
     <script>
         // Custom Tailwind Config from original design
@@ -19,12 +21,12 @@
                 extend: {
                     colors: {
                         primary: {
-                            DEFAULT: '#3B82F6', // 更明亮的蓝色
-                            dark: '#2563EB',
-                            light: '#60A5FA'
+                            DEFAULT: '#7C3AED', // Violet 600
+                            dark: '#6D28D9',    // Violet 700
+                            light: '#A78BFA'    // Violet 400
                         },
-                        secondary: '#14B8A6', // Teal
-                        accent: '#8B5CF6', // Violet
+                        secondary: '#F43F5E', // Rose 500
+                        accent: '#06B6D4',    // Cyan 500 (作为点缀色)
                         dark: '#0F172A', // Slate 900
                         'dark-light': '#1E293B', // Slate 800
                         'dark-lighter': '#334155', // Slate 700
@@ -33,16 +35,16 @@
                         success: '#10B981', // Emerald 500
                         warning: '#F59E0B', // Amber 500
                         danger: '#EF4444', // Red 500
-                        info: '#06B6D4', // Cyan 500
+                        info: '#3B82F6', // Blue 500
                     },
                     fontFamily: {
                         inter: ['Inter', 'system-ui', 'sans-serif']
                     },
                     boxShadow: {
-                        'neon': '0 0 15px rgba(59, 130, 246, 0.5), 0 0 30px rgba(59, 130, 246, 0.2)',
-                        'neon-secondary': '0 0 15px rgba(20, 184, 166, 0.5), 0 0 30px rgba(20, 184, 166, 0.2)',
-                        'glow': '0 0 20px rgba(59, 130, 246, 0.6)',
-                        'glow-lg': '0 0 30px rgba(59, 130, 246, 0.8)',
+                        'neon': '0 0 15px rgba(124, 58, 237, 0.5), 0 0 30px rgba(124, 58, 237, 0.2)',
+                        'neon-secondary': '0 0 15px rgba(244, 63, 94, 0.5), 0 0 30px rgba(244, 63, 94, 0.2)',
+                        'glow': '0 0 20px rgba(124, 58, 237, 0.6)',
+                        'glow-lg': '0 0 30px rgba(124, 58, 237, 0.8)',
                         'card': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
                     },
                     backgroundImage: {
@@ -63,7 +65,7 @@
                     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
             }
             .text-shadow {
-                text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+                text-shadow: 0 0 15px rgba(124, 58, 237, 0.5);
             }
             .glass {
                 background: rgba(30, 41, 59, 0.7);
@@ -119,7 +121,7 @@
     </style>
     {% block head %}{% endblock %}
 </head>
-<body class="font-inter bg-dark text-white min-h-screen">
+<body class="font-sans bg-dark text-white min-h-screen fade-in">
     {% block content %}{% endblock %}
     
     <!-- Scripts -->

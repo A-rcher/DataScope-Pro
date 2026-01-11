@@ -2,14 +2,9 @@ from flask import Blueprint, render_template, jsonify
 import sqlite3
 import os
 from datetime import datetime, timedelta
+from app.database import get_db_connection
 
 screen_bp = Blueprint('screen', __name__)
-
-def get_db_connection():
-    db_path = os.path.join(os.path.abspath(os.path.dirname(__file__)), '..', '..', 'data.db')
-    conn = sqlite3.connect(db_path)
-    conn.row_factory = sqlite3.Row
-    return conn
 
 @screen_bp.route('/screen')
 def data_screen():

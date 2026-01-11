@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>政企数智分析大屏 - 全球政企信息可视化平台</title>
+    <title>全域洞察智能指挥中心 - DataScope Pro</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -20,10 +20,10 @@
     <style>
         :root {
             --primary-cyan: #00f2ff;
-            --tech-blue: #165DFF;
+            --tech-blue: #7C3AED;
             --bg-dark: #020617;
             --panel-bg: rgba(15, 23, 42, 0.7);
-            --border-color: rgba(0, 242, 255, 0.3);
+            --border-color: rgba(124, 58, 237, 0.3);
         }
 
         body {
@@ -32,8 +32,8 @@
             font-family: 'Noto+Sans+SC', sans-serif;
             margin: 0;
             overflow: hidden;
-            /* 绚丽星空背景 */
-            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            /* 绚丽星空背景 - 偏紫色 */
+            background: radial-gradient(ellipse at bottom, #2E1065 0%, #020617 100%);
             position: relative;
         }
 
@@ -198,13 +198,15 @@
     <!-- 头部 -->
     <header class="header-bg mb-4">
         <div class="absolute left-10 top-6 text-gray-400">
-            <span id="date-time">2026/01/08 15:00:00</span>
-            <span class="ml-4 text-xs">星期四</span>
+            <i class="fas fa-clock mr-2"></i><span id="current-time" class="orbitron tracking-widest">--:--:--</span>
         </div>
-        <h1 class="screen-title mb-4">政企数智分析大屏</h1>
-        <div class="absolute right-10 top-6 text-gray-400">
-            <span class="text-xs">系统状态:</span>
-            <span class="text-green-500 animate-pulse ml-1">● 在线</span>
+        <div class="screen-title">DataScope Pro 全球态势感知中心</div>
+        <div class="absolute right-10 top-6 flex space-x-4">
+            <div class="flex items-center text-cyan-400">
+                <i class="fas fa-signal mr-2 animate-pulse"></i>
+                <span class="text-sm">Online</span>
+            </div>
+            <a href="/" class="text-gray-500 hover:text-white transition-colors"><i class="fas fa-home"></i></a>
         </div>
     </header>
 
@@ -270,10 +272,17 @@
                 <div id="glb-globe" class="w-full h-full"></div>
 
                 <!-- 地球下方的科技圆环装饰 -->
-                <div class="absolute bottom-10 w-96 h-20 opacity-50 pointer-events-none">
+                <div class="absolute bottom-16 w-full max-w-lg h-24 opacity-60 pointer-events-none flex justify-center items-center">
                     <svg viewBox="0 0 400 100" class="w-full h-full">
-                        <ellipse cx="200" cy="50" rx="180" ry="40" fill="none" stroke="var(--primary-cyan)"
-                            stroke-width="2" stroke-dasharray="20 10">
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:transparent;stop-opacity:0" />
+                                <stop offset="50%" style="stop-color:var(--primary-cyan);stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:transparent;stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+                        <ellipse cx="200" cy="50" rx="180" ry="40" fill="none" stroke="url(#grad1)"
+                            stroke-width="1" stroke-dasharray="20 10">
                             <animateTransform attributeName="transform" type="rotate" from="0 200 50" to="360 200 50"
                                 dur="20s" repeatCount="indefinite" />
                         </ellipse>
@@ -375,7 +384,8 @@
                 String(now.getHours()).padStart(2, '0') + ':' +
                 String(now.getMinutes()).padStart(2, '0') + ':' +
                 String(now.getSeconds()).padStart(2, '0');
-            document.getElementById('date-time').innerText = timeStr;
+            const el = document.getElementById('current-time');
+            if (el) el.innerText = timeStr;
         }
         setInterval(updateTime, 1000);
         updateTime();
@@ -595,16 +605,7 @@
                         minDistance: 120,
                         maxDistance: 250,
                         targetControl: false
-                    },
-
-                    layers: [{
-                        type: 'blend',
-                        blendTo: 'emission',
-                        texture: cloudsMap,
-                        shading: 'lambert',
-                        distance: 10, // 云层悬浮高度
-                        intensity: 0.6
-                    }]
+                    }
                 },
                 series: [
                     // 1. 活跃采集点（呼吸灯效果）

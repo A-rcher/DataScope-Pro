@@ -1,5 +1,8 @@
-flask
-psutil
-openai
+Flask
 requests
+openai
+psutil
+python-dotenv
 beautifulsoup4
+lxml
+jieba

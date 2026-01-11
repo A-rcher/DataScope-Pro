@@ -124,8 +124,8 @@ def init_db():
 
     # 默认管理员
     try:
-        cursor.execute("INSERT INTO users (username, password) VALUES (?, ?)", ('admin', 'admin123'))
-        print("已创建默认管理员: admin / admin123")
+        cursor.execute("INSERT INTO users (username, password) VALUES (?, ?)", ('admin', 'admin'))
+        print("已创建默认管理员: admin / admin")
     except sqlite3.IntegrityError:
         print("管理员账号已存在，跳过。")
 

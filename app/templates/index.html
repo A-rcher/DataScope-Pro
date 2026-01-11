@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}登录 - AI瞭望舆情数据采集与分析系统{% endblock %}
+{% block title %}登录 - DataScope Pro 全域洞察智能平台{% endblock %}
 
 {% block head %}
 <style>
@@ -13,36 +13,58 @@
 {% endblock %}
 
 {% block content %}
-<div class="min-h-screen flex items-center justify-center overflow-hidden relative bg-dark">
-    <!-- 背景光效 -->
-    <div class="fixed inset-0 overflow-hidden pointer-events-none">
-        <div class="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] rounded-full bg-primary/20 blur-[120px] animate-pulse"></div>
-        <div class="absolute top-[40%] -right-[10%] w-[60%] h-[60%] rounded-full bg-accent/20 blur-[100px] animate-pulse" style="animation-delay: 2s;"></div>
+<div class="min-h-screen flex overflow-hidden bg-dark">
+    <!-- 左侧：品牌视觉区 (55% - 60% 宽度) - 仅在大屏显示 -->
+    <div class="hidden lg:flex lg:w-[60%] relative flex-col justify-center items-center overflow-hidden bg-dark">
+        <!-- 背景光效 -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] rounded-full bg-primary/20 blur-[120px] animate-pulse"></div>
+            <div class="absolute top-[40%] -right-[10%] w-[60%] h-[60%] rounded-full bg-secondary/20 blur-[100px] animate-pulse" style="animation-delay: 2s;"></div>
+        </div>
+
+        <!-- 背景网格 -->
+        <div class="absolute inset-0 bg-grid opacity-30 z-0"></div>
+
+        <!-- 粒子效果背景 -->
+        <div class="absolute inset-0 z-0" id="particles"></div>
+
+        <!-- 品牌内容 -->
+        <div class="relative z-10 text-center px-10">
+            <div class="w-32 h-32 mx-auto rounded-3xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-8 shadow-2xl shadow-primary/40 animate-float">
+                <i class="fas fa-satellite-dish text-white text-6xl"></i>
+            </div>
+            <h1 class="text-5xl font-bold text-white mb-6 tracking-tight drop-shadow-lg">DataScope Pro</h1>
+            <h2 class="text-3xl font-light text-gray-200 mb-8 tracking-widest">全域洞察智能平台</h2>
+            <div class="flex items-center justify-center gap-4 text-sm font-medium text-gray-400 uppercase tracking-widest">
+                <span>全球感知</span>
+                <span class="w-1 h-1 rounded-full bg-primary"></span>
+                <span>深度解析</span>
+                <span class="w-1 h-1 rounded-full bg-primary"></span>
+                <span>智能决策</span>
+            </div>
+        </div>
+        
+        <!-- 底部装饰 -->
+        <div class="absolute bottom-10 text-gray-500 text-xs font-mono opacity-50">
+            SYSTEM STATUS: ONLINE | SECURE CONNECTION
+        </div>
     </div>
 
-    <!-- 背景网格 -->
-    <div class="fixed inset-0 bg-grid opacity-30 z-0"></div>
-
-    <!-- 粒子效果背景 -->
-    <div class="fixed inset-0 z-0" id="particles"></div>
-
-    <div class="relative z-10 w-full flex items-center justify-center min-h-screen px-4 py-8">
-        <div
-            class="glass rounded-3xl p-8 md:p-12 shadow-card max-w-md w-full mx-auto border border-white/10 relative overflow-hidden group">
-            
-            <!-- 顶部装饰线 -->
-            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-accent to-secondary opacity-80"></div>
-
-            <div class="md:hidden mb-8 flex items-center justify-center">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mr-3 shadow-lg shadow-primary/30">
-                    <i class="fas fa-chart-line text-white text-xl"></i>
+    <!-- 右侧：交互操作区 (40% - 45% 宽度) -->
+    <div class="w-full lg:w-[40%] flex flex-col justify-center items-center bg-dark p-8 md:p-12 relative z-20 border-l border-white/5 shadow-2xl">
+        <div class="w-full max-w-md space-y-8">
+            <!-- 移动端 Logo (桌面端隐藏) -->
+            <div class="lg:hidden text-center mb-8">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-4 shadow-lg shadow-primary/30">
+                    <i class="fas fa-satellite-dish text-white text-3xl"></i>
                 </div>
-                <h2 class="text-2xl font-bold text-white tracking-wide">政企瞭望 · 舆情洞察</h2>
+                <h2 class="text-2xl font-bold text-white tracking-wide">DataScope Pro</h2>
+                <p class="text-gray-400 text-sm mt-2">全域洞察智能平台</p>
             </div>
 
-            <div class="text-center md:text-left mb-10">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-3 tracking-tight">系统登录</h2>
-                <p class="text-gray-400 text-sm md:text-base font-light">全网数据监测 · 智能数据分析 · 实时预警决策</p>
+            <div class="text-center lg:text-left">
+                <h3 class="text-2xl font-bold text-white mb-2">欢迎回来</h3>
+                <p class="text-gray-400 text-sm">请输入您的账号信息以访问控制台</p>
             </div>
 
             <!-- 登录表单 -->
@@ -54,7 +76,7 @@
                             <i class="fas fa-user text-gray-500 group-focus-within:text-primary transition-colors"></i>
                         </div>
                         <input
-                            class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-dark-light/50 border border-white/10 text-white placeholder-gray-500 input-focus transition-all duration-300 hover:bg-dark-light/80"
+                            class="w-full pl-11 pr-4 py-4 rounded-xl bg-dark-light/50 border border-white/10 text-white placeholder-gray-500 input-focus transition-all duration-300 hover:bg-dark-light/80 focus:ring-2 focus:ring-primary/50 focus:border-primary"
                             id="username" name="username" placeholder="请输入用户名" required type="text" value="admin">
                     </div>
                 </div>
@@ -70,7 +92,7 @@
                             <i class="fas fa-lock text-gray-500 group-focus-within:text-primary transition-colors"></i>
                         </div>
                         <input
-                            class="w-full pl-11 pr-11 py-3.5 rounded-xl bg-dark-light/50 border border-white/10 text-white placeholder-gray-500 input-focus transition-all duration-300 hover:bg-dark-light/80"
+                            class="w-full pl-11 pr-11 py-4 rounded-xl bg-dark-light/50 border border-white/10 text-white placeholder-gray-500 input-focus transition-all duration-300 hover:bg-dark-light/80 focus:ring-2 focus:ring-primary/50 focus:border-primary"
                             id="password" name="password" placeholder="请输入密码" required type="password" value="admin">
                         <button
                             class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-500 hover:text-white transition-colors cursor-pointer"
@@ -89,7 +111,7 @@
                 </div>
 
                 <button
-                    class="w-full bg-gradient-to-r from-primary to-primary-dark hover:from-primary-light hover:to-primary text-white font-semibold py-3.5 px-4 rounded-xl btn-hover flex items-center justify-center shadow-lg shadow-primary/25 group overflow-hidden relative"
+                    class="w-full bg-gradient-to-r from-primary to-primary-dark hover:from-primary-light hover:to-primary text-white font-semibold py-4 px-4 rounded-xl btn-hover flex items-center justify-center shadow-lg shadow-primary/25 group overflow-hidden relative"
                     type="submit">
                     <span class="relative z-10 flex items-center">
                         登录系统 <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
@@ -98,11 +120,11 @@
                 </button>
             </form>
 
-            <div class="mt-12 text-center text-gray-500 text-xs border-t border-white/5 pt-6">
-                <p>© 2026 AI瞭望舆情数据采集与分析系统</p>
+            <div class="mt-12 text-center text-gray-500 text-xs pt-6">
+                <p>© 2026 DataScope Pro 全域洞察智能平台</p>
                 <p class="mt-2 flex items-center justify-center gap-2">
                     <span class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></span>
-                    系统运行正常 | v1.0.0
+                    系统运行正常 | v2.0.0
                 </p>
             </div>
         </div>
@@ -138,10 +160,10 @@
 
             particle.style.width = `${size}px`;
             particle.style.height = `${size}px`;
-            particle.style.backgroundColor = `rgba(22, 93, 255, ${opacity})`;
+            particle.style.backgroundColor = `rgba(124, 58, 237, ${opacity})`;
             particle.style.left = `${posX}%`;
             particle.style.top = `${posY}%`;
-            particle.style.boxShadow = `0 0 ${size * 3}px rgba(22, 93, 255, 0.5)`;
+            particle.style.boxShadow = `0 0 ${size * 3}px rgba(124, 58, 237, 0.5)`;
             particle.style.animation = `floatParticle ${duration}s ease-in-out ${delay}s infinite`;
             particlesContainer.appendChild(particle);
         }

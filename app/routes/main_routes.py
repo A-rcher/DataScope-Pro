@@ -6,14 +6,9 @@ import datetime
 import json
 import time
 import random
+from app.database import get_db_connection
 
 main_bp = Blueprint('main', __name__)
-
-def get_db_connection():
-    db_path = os.path.join(os.path.abspath(os.path.dirname(__file__)), '..', '..', 'data.db')
-    conn = sqlite3.connect(db_path)
-    conn.row_factory = sqlite3.Row
-    return conn
 
 @main_bp.route('/')
 def index():
@@ -50,22 +45,19 @@ _deep_crawl_service = None
 def get_spider_service():
     global _spider_service
     if _spider_service is None:
-        db_path = os.path.join(os.path.abspath(os.path.dirname(__file__)), '..', '..', 'data.db')
-        _spider_service = SpiderService(db_path)
+        _spider_service = SpiderService()
     return _spider_service
 
 def get_ai_service():
     global _ai_service
     if _ai_service is None:
-        db_path = os.path.join(os.path.abspath(os.path.dirname(__file__)), '..', '..', 'data.db')
-        _ai_service = AIService(db_path)
+        _ai_service = AIService()
     return _ai_service
 
 def get_deep_crawl_service():
     global _deep_crawl_service
     if _deep_crawl_service is None:
-        db_path = os.path.join(os.path.abspath(os.path.dirname(__file__)), '..', '..', 'data.db')
-        _deep_crawl_service = DeepCrawlService(db_path)
+        _deep_crawl_service = DeepCrawlService()
     return _deep_crawl_service
 
 @main_bp.route('/dashboard')
